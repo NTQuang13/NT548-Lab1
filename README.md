@@ -1,4 +1,4 @@
-# NT548 – Bài thực hành 01, phần A
+# NT548 – Bài thực hành 01
 
 Mã nguồn triển khai hạ tầng AWS bằng Terraform và CloudFormation. Cả hai cách đều dùng region `ap-southeast-2`, Ubuntu Server 24.04 LTS x86_64, một public subnet và một private subnet.
 
