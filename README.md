@@ -76,7 +76,7 @@ CloudFormation dùng template đơn [cloudformation/standalone.yaml](cloudformat
 
 ```bash
 cd cloudformation
-export AWS_REGION=us-east-1
+export AWS_REGION=ap-southeast-2
 export STACK_NAME=nt548-lab1-cfn-single
 export ADMIN_CIDR=YOUR_PUBLIC_IP/32
 export PUBLIC_KEY_MATERIAL="$(cat ~/.ssh/id_rsa.pub)"

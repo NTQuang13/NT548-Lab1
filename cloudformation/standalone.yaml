@@ -1,9 +1,10 @@
-AWSTemplateFormatVersion: '2010-09-09'
+AWSTemplateFormatVersion: "2010-09-09"
 Description: NT548 Lab 1 - Part A single-template CloudFormation deployment.
 
 Parameters:
   ProjectName: { Type: String, Default: nt548-lab1-cfn }
-  AvailabilityZone: { Type: AWS::EC2::AvailabilityZone::Name, Default: us-east-1a }
+  AvailabilityZone:
+    { Type: AWS::EC2::AvailabilityZone::Name, Default: ap-southeast-2a }
   AdminCidr:
     Type: String
     Default: 0.0.0.0/32
@@ -25,7 +26,7 @@ Resources:
       CidrBlock: 10.0.0.0/16
       EnableDnsSupport: true
       EnableDnsHostnames: true
-      Tags: [{ Key: Name, Value: !Sub '${ProjectName}-vpc' }]
+      Tags: [{ Key: Name, Value: !Sub "${ProjectName}-vpc" }]
   PublicSubnet:
     Type: AWS::EC2::Subnet
     Properties:
@@ -33,18 +34,18 @@ Resources:
       CidrBlock: 10.0.1.0/24
       AvailabilityZone: !Ref AvailabilityZone
       MapPublicIpOnLaunch: true
-      Tags: [{ Key: Name, Value: !Sub '${ProjectName}-public-subnet' }]
+      Tags: [{ Key: Name, Value: !Sub "${ProjectName}-public-subnet" }]
   PrivateSubnet:
     Type: AWS::EC2::Subnet
     Properties:
       VpcId: !Ref Vpc
       CidrBlock: 10.0.2.0/24
       AvailabilityZone: !Ref AvailabilityZone
-      Tags: [{ Key: Name, Value: !Sub '${ProjectName}-private-subnet' }]
+      Tags: [{ Key: Name, Value: !Sub "${ProjectName}-private-subnet" }]
   InternetGateway:
     Type: AWS::EC2::InternetGateway
     Properties:
-      Tags: [{ Key: Name, Value: !Sub '${ProjectName}-igw' }]
+      Tags: [{ Key: Name, Value: !Sub "${ProjectName}-igw" }]
   InternetGatewayAttachment:
     Type: AWS::EC2::VPCGatewayAttachment
     Properties: { VpcId: !Ref Vpc, InternetGatewayId: !Ref InternetGateway }
@@ -52,19 +53,19 @@ Resources:
     Type: AWS::EC2::EIP
     Properties:
       Domain: vpc
-      Tags: [{ Key: Name, Value: !Sub '${ProjectName}-nat-eip' }]
+      Tags: [{ Key: Name, Value: !Sub "${ProjectName}-nat-eip" }]
   NatGateway:
     Type: AWS::EC2::NatGateway
     DependsOn: InternetGatewayAttachment
     Properties:
       AllocationId: !GetAtt NatEip.AllocationId
       SubnetId: !Ref PublicSubnet
-      Tags: [{ Key: Name, Value: !Sub '${ProjectName}-nat' }]
+      Tags: [{ Key: Name, Value: !Sub "${ProjectName}-nat" }]
   PublicRouteTable:
     Type: AWS::EC2::RouteTable
     Properties:
       VpcId: !Ref Vpc
-      Tags: [{ Key: Name, Value: !Sub '${ProjectName}-public-rt' }]
+      Tags: [{ Key: Name, Value: !Sub "${ProjectName}-public-rt" }]
   PublicDefaultRoute:
     Type: AWS::EC2::Route
     DependsOn: InternetGatewayAttachment
@@ -76,7 +77,7 @@ Resources:
     Type: AWS::EC2::RouteTable
     Properties:
       VpcId: !Ref Vpc
-      Tags: [{ Key: Name, Value: !Sub '${ProjectName}-private-rt' }]
+      Tags: [{ Key: Name, Value: !Sub "${ProjectName}-private-rt" }]
   PrivateDefaultRoute:
     Type: AWS::EC2::Route
     Properties:
@@ -85,17 +86,19 @@ Resources:
       NatGatewayId: !Ref NatGateway
   PublicRouteAssociation:
     Type: AWS::EC2::SubnetRouteTableAssociation
-    Properties: { SubnetId: !Ref PublicSubnet, RouteTableId: !Ref PublicRouteTable }
+    Properties:
+      { SubnetId: !Ref PublicSubnet, RouteTableId: !Ref PublicRouteTable }
   PrivateRouteAssociation:
     Type: AWS::EC2::SubnetRouteTableAssociation
-    Properties: { SubnetId: !Ref PrivateSubnet, RouteTableId: !Ref PrivateRouteTable }
+    Properties:
+      { SubnetId: !Ref PrivateSubnet, RouteTableId: !Ref PrivateRouteTable }
 
   DefaultSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
       GroupDescription: Default lab security group
       VpcId: !Ref Vpc
-      Tags: [{ Key: Name, Value: !Sub '${ProjectName}-default-sg' }]
+      Tags: [{ Key: Name, Value: !Sub "${ProjectName}-default-sg" }]
   PublicSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
@@ -107,7 +110,7 @@ Resources:
           ToPort: 22
           CidrIp: !Ref AdminCidr
       SecurityGroupEgress: [{ IpProtocol: -1, CidrIp: 0.0.0.0/0 }]
-      Tags: [{ Key: Name, Value: !Sub '${ProjectName}-public-sg' }]
+      Tags: [{ Key: Name, Value: !Sub "${ProjectName}-public-sg" }]
   PrivateSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
@@ -119,7 +122,7 @@ Resources:
           ToPort: 22
           SourceSecurityGroupId: !Ref PublicSecurityGroup
       SecurityGroupEgress: [{ IpProtocol: -1, CidrIp: 0.0.0.0/0 }]
-      Tags: [{ Key: Name, Value: !Sub '${ProjectName}-private-sg' }]
+      Tags: [{ Key: Name, Value: !Sub "${ProjectName}-private-sg" }]
 
   KeyPair:
     Type: AWS::EC2::KeyPair
@@ -135,7 +138,7 @@ Resources:
       SubnetId: !Ref PublicSubnet
       SecurityGroupIds: [!Ref PublicSecurityGroup]
       KeyName: !Ref KeyPairName
-      Tags: [{ Key: Name, Value: !Sub '${ProjectName}-public-ec2' }]
+      Tags: [{ Key: Name, Value: !Sub "${ProjectName}-public-ec2" }]
   PrivateInstance:
     Type: AWS::EC2::Instance
     Properties:
@@ -144,7 +147,7 @@ Resources:
       SubnetId: !Ref PrivateSubnet
       SecurityGroupIds: [!Ref PrivateSecurityGroup]
       KeyName: !Ref KeyPairName
-      Tags: [{ Key: Name, Value: !Sub '${ProjectName}-private-ec2' }]
+      Tags: [{ Key: Name, Value: !Sub "${ProjectName}-private-ec2" }]
 
 Outputs:
   VpcId: { Value: !Ref Vpc }
