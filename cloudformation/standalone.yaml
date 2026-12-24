@@ -4,7 +4,7 @@ Description: NT548 Lab 1 - Part A single-template CloudFormation deployment.
 Parameters:
   ProjectName: { Type: String, Default: nt548-lab1-cfn }
   AvailabilityZone:
-    { Type: AWS::EC2::AvailabilityZone::Name, Default: ap-southeast-2a }
+    { Type: AWS::EC2::AvailabilityZone::Name, Default: ap-southeast-1a }
   AdminCidr:
     Type: String
     Default: 0.0.0.0/32

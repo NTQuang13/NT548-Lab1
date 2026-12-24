@@ -1,6 +1,6 @@
 # NT548 – Bài thực hành 01
 
-Mã nguồn triển khai hạ tầng AWS bằng Terraform và CloudFormation. Cả hai cách đều dùng region `ap-southeast-2`, Ubuntu Server 24.04 LTS x86_64, một public subnet và một private subnet.
+Mã nguồn triển khai hạ tầng AWS bằng Terraform và CloudFormation. Cả hai cách đều dùng region `ap-southeast-1`, Ubuntu Server 24.04 LTS x86_64, một public subnet và một private subnet.
 
 Hạ tầng gồm VPC `10.0.0.0/16`, Internet Gateway, NAT Gateway, Elastic IP, public/private route table, security groups và hai EC2. Public EC2 nhận SSH từ IP quản trị. Private EC2 chỉ nhận SSH từ public EC2 và không có public IP.
 
@@ -76,7 +76,7 @@ CloudFormation dùng template đơn [cloudformation/standalone.yaml](cloudformat
 
 ```bash
 cd cloudformation
-export AWS_REGION=ap-southeast-2
+export AWS_REGION=ap-southeast-1
 export STACK_NAME=nt548-lab1-cfn-single
 export ADMIN_CIDR=YOUR_PUBLIC_IP/32
 export PUBLIC_KEY_MATERIAL="$(cat ~/.ssh/id_rsa.pub)"
